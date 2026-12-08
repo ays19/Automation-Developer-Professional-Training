@@ -1,0 +1,21 @@
+# UiPath Studio local caches, binaries, and generated docs
+.local/
+**/.local/
+*.nupkg
+**/*.nupkg
+project.json.bak
+**/project.json.bak
+~*.xaml
+**/~*.xaml
+
+# Build and IDE artifacts
+bin/
+obj/
+.vs/
+*.user
+*.suo
+
+# OS files
+Thumbs.db
+desktop.ini
+.DS_Store
