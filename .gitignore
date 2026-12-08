@@ -15,7 +15,8 @@ obj/
 *.user
 *.suo
 
-# OS files
+# OS files & installers
 Thumbs.db
 desktop.ini
 .DS_Store
+*.exe

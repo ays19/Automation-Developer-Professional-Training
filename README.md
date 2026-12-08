@@ -12,15 +12,9 @@ UiPath Studio training processes and workflow exercises built during the Automat
     ├── Air Conditioning Representation/
     │   ├── Main.xaml
     │   └── project.json
-    └── state machine/
-        ├── entry-points.json
+    └── State Machines/
         ├── Main.xaml
-        ├── project.json
-        ├── project.uiproj
-        ├── state machine.xaml
-        ├── .project/
-        ├── .settings/
-        └── .tmh/
+        └── project.json
 ```
 
 ## Projects Overview
@@ -28,7 +22,7 @@ UiPath Studio training processes and workflow exercises built during the Automat
 | Project | Folder | Framework / Language | Dependencies | Summary |
 | :--- | :--- | :--- | :--- | :--- |
 | **AirConditioning_Representation_Windows** | `Process/Air Conditioning Representation` | Windows / Visual Basic | `UiPath.System.Activities` `22.10.4` | Interactive AC state machine simulation |
-| **state machine** | `Process/state machine` | Windows / Visual Basic | `UiPath.System.Activities` `26.4.1-preview` | State machine practice process scaffold |
+| **AutomatedPayment_Windows** | `Process/State Machines` | Windows / Visual Basic | `UiPath.System.Activities` `22.10.4` | Interactive payment & balance state machine |
 
 ### 1. Air Conditioning Representation (`Process/Air Conditioning Representation`)
 - **Workflow (`Main.xaml`):** Implements a UiPath `StateMachine` simulating an air conditioner starting at `23°C` in `Idle State`.
@@ -37,8 +31,13 @@ UiPath Studio training processes and workflow exercises built during the Automat
   - Validates numeric input and clamps the target temperature to the `15°C–30°C` operating range.
   - Transitions to `Heat State` when `Desired > Current`, `Cold State` when `Desired < Current`, logs `"No change needed."` and returns to `Idle State` when equal, or exits to `Turning OFF` on `Turn OFF` / non-numeric input.
 
-### 2. State Machine Practice (`Process/state machine`)
-- **Workflow (`Main.xaml`, `state machine.xaml`):** UiPath Studio 26.x process scaffold (`project.uiproj`, `entry-points.json`, and project settings) with an in-progress `Flowchart` containing a `StateMachine` initialized at the `Get Initial Balance` state.
+### 2. Automated Payment (`Process/State Machines`)
+- **Workflow (`Main.xaml`):** Implements a UiPath `StateMachine` (`AutomatedPayment_Windows`) simulating account balance and payment processing.
+- **Behavior:**
+  - `Get Initial Balance`: Prompts for the starting balance via `InputDialog` and validates numeric input.
+  - `Get Payment value`: Prompts for a payment amount and validates numeric input.
+  - `Make Payment` / `Deny Payment`: Deducts the payment when `CurrentBalance >= PaymentValue`, or displays an insufficient-funds message when `CurrentBalance < PaymentValue`, prompting the user (`Yes`/`No`) to continue or exit.
+  - `Final State`: Displays `"Process finished."` on invalid input or when the user chooses `No`.
 
 ## Getting Started
 
@@ -47,5 +46,5 @@ UiPath Studio training processes and workflow exercises built during the Automat
    ```bash
    git clone https://github.com/ays19/Automation-Developer-Professional-Training.git
    ```
-3. **Open a project:** Launch UiPath Studio and open the `project.json` (or `project.uiproj`) file inside the desired folder under `Process/`.
-4. **Restore & run:** Allow UiPath Studio to restore the NuGet activity packages automatically, then run `Main.xaml` (or `state machine.xaml`) from Studio.
+3. **Open a project:** Launch UiPath Studio and open the `project.json` file inside the desired folder under `Process/`.
+4. **Restore & run:** Allow UiPath Studio to restore the NuGet activity packages automatically, then run `Main.xaml` from Studio.
