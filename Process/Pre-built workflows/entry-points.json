@@ -1,0 +1,39 @@
+{
+  "$schema": "https://cloud.uipath.com/draft/2024-12/entry-point",
+  "entryPoints": [
+    {
+      "filePath": "UiDemo_AddTransaction.xaml",
+      "uniqueId": "eb82424f-e3c4-453d-b8c8-04a2c5429be9",
+      "type": "process",
+      "input": {
+        "type": "object",
+        "properties": {
+          "in_CashIn": {
+            "type": "integer",
+            "minimum": -79228162514264337593543950335,
+            "maximum": 79228162514264337593543950335
+          },
+          "in_OnUsCheck": {
+            "type": "integer",
+            "minimum": -79228162514264337593543950335,
+            "maximum": 79228162514264337593543950335
+          },
+          "in_NotOnUsCheck": {
+            "type": "integer",
+            "minimum": -79228162514264337593543950335,
+            "maximum": 79228162514264337593543950335
+          }
+        },
+        "required": []
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "out_TransactionNumber": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  ]
+}
