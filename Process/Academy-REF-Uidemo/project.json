@@ -36,7 +36,6 @@
     "projectProfile": "Developement",
     "outputType": "Process",
     "libraryOptions": {
-      "includeOriginalXaml": false,
       "privateWorkflows": []
     },
     "processOptions": {
@@ -46,6 +45,7 @@
       {
         "editingStatus": "InProgress",
         "testCaseId": "c8f2abc8-89d8-4348-a452-b205a47a7911",
+        "dataVariationFilePath": ".variations\\Tests_Tests.json",
         "testCaseType": "TestCase",
         "fileName": "Tests\\GeneralTestCase.xaml"
       },
@@ -86,7 +86,7 @@
         "fileName": "Tests\\WorkflowTestCaseTemplate.xaml"
       }
     ],
-    "modernBehavior": true
+    "saveToCloud": false
   },
   "expressionLanguage": "VisualBasic",
   "entryPoints": [

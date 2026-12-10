@@ -1,0 +1,6 @@
+{
+  "Name": "Academy-REF-UiDemo_Windows",
+  "ProjectType": "Process",
+  "Description": "UiDemo process automated using the Robotic Enterprise Framework.",
+  "MainFile": "Main.xaml"
+}
