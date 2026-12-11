@@ -1,0 +1,12 @@
+{
+  "dataVariationFileInfo": [
+    {
+      "filePath": ".variations\\Tests_Tests.json",
+      "dataVariationType": "File"
+    },
+    {
+      "filePath": ".variations\\Book1_Book1_1.json",
+      "dataVariationType": "File"
+    }
+  ]
+}
