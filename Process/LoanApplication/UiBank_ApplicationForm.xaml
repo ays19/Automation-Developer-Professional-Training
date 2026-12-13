@@ -1,0 +1,750 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="Loan_Apply" this:Loan_Apply.in_EmailId="alpikagupta2409@gmail.com" this:Loan_Apply.in_LoanAmount="100000" this:Loan_Apply.in_LoanTerm="5" this:Loan_Apply.in_Income="500000" this:Loan_Apply.in_Age="34" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:p="http://schemas.uipath.com/workflow/activities/cv" xmlns:p1="http://schemas.uipath.com/workflow/activities/ocr" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Drawing;assembly=System.Drawing.Common" xmlns:sd1="clr-namespace:System.Drawing;assembly=System.Drawing.Primitives" xmlns:this="clr-namespace:" xmlns:uc="clr-namespace:UiPath.CV;assembly=UiPath.CV" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="in_EmailId" Type="InArgument(x:String)" />
+    <x:Property Name="in_LoanAmount" Type="InArgument(x:String)" />
+    <x:Property Name="in_LoanTerm" Type="InArgument(x:String)" />
+    <x:Property Name="in_Income" Type="InArgument(x:String)" />
+    <x:Property Name="in_Age" Type="InArgument(x:String)" />
+  </x:Members>
+  <VisualBasic.Settings>
+    <x:Null />
+  </VisualBasic.Settings>
+  <sap:VirtualizedContainerService.HintSize>592,1852</sap:VirtualizedContainerService.HintSize>
+  <sap2010:WorkflowViewState.IdRef>Loan_Apply_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>UiPath.UIAutomationCore.Contracts</x:String>
+      <x:String>UiPath.CV</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>UiPath.Shared.ObjectLibrary</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>UiPath.CV.Activities</x:String>
+      <x:String>UiPath.Shared.Activities</x:String>
+      <x:String>UiPath.CV.Activities.Interfaces</x:String>
+      <x:String>UiPath.UIAutomationNext.Enums</x:String>
+      <x:String>System.Reflection</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <scg:List x:TypeArguments="AssemblyReference" Capacity="76">
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>NPOI</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Configuration.ConfigurationManager</AssemblyReference>
+      <AssemblyReference>System.Console</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System.Drawing</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Memory</AssemblyReference>
+      <AssemblyReference>System.Memory.Data</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Private.DataContractSerialization</AssemblyReference>
+      <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.Private.Uri</AssemblyReference>
+      <AssemblyReference>System.Reflection.DispatchProxy</AssemblyReference>
+      <AssemblyReference>System.Reflection.Metadata</AssemblyReference>
+      <AssemblyReference>System.Reflection.TypeExtensions</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Formatters</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Primitives</AssemblyReference>
+      <AssemblyReference>System.Security.Permissions</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>UiPath.CV</AssemblyReference>
+      <AssemblyReference>UiPath.CV.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Mail.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.OCR.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities.Design</AssemblyReference>
+      <AssemblyReference>UiPath.Testing.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationCore</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext.Activities.Design</AssemblyReference>
+      <AssemblyReference>UiPath.Workflow</AssemblyReference>
+    </scg:List>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="UiBank_ApplicationForm" sap:VirtualizedContainerService.HintSize="496,1787.3333333333333" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <p:CVScope ContinueOnError="{x:Null}" DelayBefore="2000" ScopeId="{x:Null}" Server="{x:Null}" CvMethod="ElementDetection, OCR" DesignTimeCacheId="6bf0c484-5e30-4366-83ba-b760f81f0379" DisplayName="CV Screen Scope 'Chrome_RenderWidgetHost...'" sap:VirtualizedContainerService.HintSize="434,1676.6666666666667" sap2010:WorkflowViewState.IdRef="CVScope_1" SendOnPremData="False" Version="V5">
+      <p:CVScope.Body>
+        <ActivityAction x:TypeArguments="x:Object">
+          <ActivityAction.Argument>
+            <DelegateInArgument x:TypeArguments="x:Object" Name="CVSessionData" />
+          </ActivityAction.Argument>
+          <Sequence DisplayName="Do" sap2010:WorkflowViewState.IdRef="Sequence_2">
+            <p:CvTypeIntoWithDescriptor DelayScreenshotAfterScroll="{x:Null}" DeselectAfter="{x:Null}" SendWindowMessages="{x:Null}" SimulateType="{x:Null}" Activate="True" ClickBeforeTyping="True" Descriptor="[&quot;Target: InputBox (202,166,806,40)&quot; +&#xA;&quot;Anchor: Text 'Email Address of Requester' (204,140,219,17)&quot;]" DesignTimeCacheId="e68d9622-04fe-4f1e-a656-a9c5ce4b80bb" DesignTimeScaleFactor="1.5" DisplayName="CV Type Into - Email" EmptyField="True" sap:VirtualizedContainerService.HintSize="400,189.33333333333334" sap2010:WorkflowViewState.IdRef="CvTypeIntoWithDescriptor_1" InformativeScreenshot="9802c5d909cc4c20c063f91ad97fa730" NumberOfScrolls="2" ScrollDirection="None" Text="[in_EmailId]" TimeoutMS="90000" Version="V5">
+              <p:CvTypeIntoWithDescriptor.DesignTimeDescriptor>
+                <uc:CvDescriptor Id="4e0b577b-6d13-4490-bf94-db6734ab1eac">
+                  <uc:CvDescriptor.Anchors>
+                    <x:Array Type="uc:CvElementDescriptor">
+                      <uc:CvElementDescriptor CellExtraInfo="{x:Null}" DesignTimeArea="204, 140, 219, 17" ElementType="Text" Text="Email Address of Requester" />
+                    </x:Array>
+                  </uc:CvDescriptor.Anchors>
+                  <uc:CvDescriptor.Target>
+                    <uc:CvElementDescriptor CellExtraInfo="{x:Null}" DesignTimeArea="202, 166, 806, 40" ElementType="InputBox" />
+                  </uc:CvDescriptor.Target>
+                </uc:CvDescriptor>
+              </p:CvTypeIntoWithDescriptor.DesignTimeDescriptor>
+              <p:CvTypeIntoWithDescriptor.Target>
+                <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Selector="{x:Null}" Id="ea4170e6-e91a-4b19-83d8-ac3ea0c947ba">
+                  <ui:Target.TimeoutMS>
+                    <InArgument x:TypeArguments="x:Int32" />
+                  </ui:Target.TimeoutMS>
+                  <ui:Target.WaitForReady>
+                    <InArgument x:TypeArguments="ui:WaitForReady" />
+                  </ui:Target.WaitForReady>
+                </ui:Target>
+              </p:CvTypeIntoWithDescriptor.Target>
+            </p:CvTypeIntoWithDescriptor>
+            <p:CvTypeIntoWithDescriptor DelayScreenshotAfterScroll="{x:Null}" DeselectAfter="{x:Null}" SendWindowMessages="{x:Null}" SimulateType="{x:Null}" Activate="True" ClickBeforeTyping="True" Descriptor="[&quot;Target: InputBox (230,320,804,38)&quot; +&#xA;&quot;Anchor: Text 'Loan Amount Requested' (231,292,197,19)&quot;]" DesignTimeCacheId="6bf0c484-5e30-4366-83ba-b760f81f0379" DesignTimeScaleFactor="1.5" DisplayName="CV Type Into - Loan Amount" EmptyField="True" sap:VirtualizedContainerService.HintSize="400,189.33333333333334" sap2010:WorkflowViewState.IdRef="CvTypeIntoWithDescriptor_2" InformativeScreenshot="383d01f09c77f956fe5a782fc22ac16a" NumberOfScrolls="5" ScrollDirection="Down" Text="[in_LoanAmount]" Version="V5">
+              <p:CvTypeIntoWithDescriptor.DesignTimeDescriptor>
+                <uc:CvDescriptor Id="c5a49ff9-9258-4e02-bb4d-e981589e1918">
+                  <uc:CvDescriptor.Anchors>
+                    <x:Array Type="uc:CvElementDescriptor">
+                      <uc:CvElementDescriptor CellExtraInfo="{x:Null}" DesignTimeArea="231, 292, 197, 19" ElementType="Text" Text="Loan Amount Requested" />
+                    </x:Array>
+                  </uc:CvDescriptor.Anchors>
+                  <uc:CvDescriptor.Target>
+                    <uc:CvElementDescriptor CellExtraInfo="{x:Null}" DesignTimeArea="230, 320, 804, 38" ElementType="InputBox" />
+                  </uc:CvDescriptor.Target>
+                </uc:CvDescriptor>
+              </p:CvTypeIntoWithDescriptor.DesignTimeDescriptor>
+              <p:CvTypeIntoWithDescriptor.Target>
+                <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Selector="{x:Null}" Id="78d5906c-7c59-42da-9638-90b6d6f1b199">
+                  <ui:Target.TimeoutMS>
+                    <InArgument x:TypeArguments="x:Int32" />
+                  </ui:Target.TimeoutMS>
+                  <ui:Target.WaitForReady>
+                    <InArgument x:TypeArguments="ui:WaitForReady" />
+                  </ui:Target.WaitForReady>
+                </ui:Target>
+              </p:CvTypeIntoWithDescriptor.Target>
+            </p:CvTypeIntoWithDescriptor>
+            <p:CvSelectItemWithDescriptor DelayScreenshotAfterScroll="{x:Null}" DeselectAfter="{x:Null}" InRegion="{x:Null}" SendWindowMessages="{x:Null}" SimulateType="{x:Null}" Activate="True" ClickBeforeTyping="True" Descriptor="[&quot;Target: InputBox (230,405,804,40)&quot; +&#xA;&quot;Anchor: Text 'Loan Term' (231,380,83,13)&quot;]" DesignTimeCacheId="6bf0c484-5e30-4366-83ba-b760f81f0379" DesignTimeScaleFactor="1.5" DisplayName="CV Dropdown Select - Loan Term" EmptyField="False" sap:VirtualizedContainerService.HintSize="400,189.33333333333334" sap2010:WorkflowViewState.IdRef="CvSelectItemWithDescriptor_1" InformativeScreenshot="b65464b86d3c34417d2abc13f6d555e3" NumberOfScrolls="5" ScrollDirection="Down" Text="[in_LoanTerm]" Version="V5">
+              <p:CvSelectItemWithDescriptor.DesignTimeDescriptor>
+                <uc:CvDescriptor Id="3590128e-7cdd-4884-8f0b-b6450f9c3b29">
+                  <uc:CvDescriptor.Anchors>
+                    <x:Array Type="uc:CvElementDescriptor">
+                      <uc:CvElementDescriptor CellExtraInfo="{x:Null}" DesignTimeArea="231, 380, 83, 13" ElementType="Text" Text="Loan Term" />
+                    </x:Array>
+                  </uc:CvDescriptor.Anchors>
+                  <uc:CvDescriptor.Target>
+                    <uc:CvElementDescriptor CellExtraInfo="{x:Null}" DesignTimeArea="230, 405, 804, 40" ElementType="InputBox" />
+                  </uc:CvDescriptor.Target>
+                </uc:CvDescriptor>
+              </p:CvSelectItemWithDescriptor.DesignTimeDescriptor>
+              <p:CvSelectItemWithDescriptor.Target>
+                <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Selector="{x:Null}" Id="1d10390e-cd98-469a-905b-ca439dc1725d">
+                  <ui:Target.TimeoutMS>
+                    <InArgument x:TypeArguments="x:Int32" />
+                  </ui:Target.TimeoutMS>
+                  <ui:Target.WaitForReady>
+                    <InArgument x:TypeArguments="ui:WaitForReady" />
+                  </ui:Target.WaitForReady>
+                </ui:Target>
+              </p:CvSelectItemWithDescriptor.Target>
+            </p:CvSelectItemWithDescriptor>
+            <p:CvTypeIntoWithDescriptor DelayScreenshotAfterScroll="{x:Null}" DeselectAfter="{x:Null}" SendWindowMessages="{x:Null}" SimulateType="{x:Null}" Activate="True" ClickBeforeTyping="True" Descriptor="[&quot;Target: InputBox (232,492,802,38)&quot; +&#xA;&quot;Anchor: Text 'Current Yearly Income (Before Taxes)' (230,462,298,21)&quot;]" DesignTimeCacheId="6bf0c484-5e30-4366-83ba-b760f81f0379" DesignTimeScaleFactor="1.5" DisplayName="CV Type Into - Yearly Income" EmptyField="True" sap:VirtualizedContainerService.HintSize="400,189.33333333333334" sap2010:WorkflowViewState.IdRef="CvTypeIntoWithDescriptor_3" InformativeScreenshot="cf745d74f8e06d6771e31f8302b52f72" NumberOfScrolls="5" ScrollDirection="Down" Text="[in_Income]" Version="V5">
+              <p:CvTypeIntoWithDescriptor.DesignTimeDescriptor>
+                <uc:CvDescriptor Id="6facb1fc-caaf-41e7-b0e9-681c8bfc5d00">
+                  <uc:CvDescriptor.Anchors>
+                    <x:Array Type="uc:CvElementDescriptor">
+                      <uc:CvElementDescriptor CellExtraInfo="{x:Null}" DesignTimeArea="230, 462, 298, 21" ElementType="Text" Text="Current Yearly Income (Before Taxes)" />
+                    </x:Array>
+                  </uc:CvDescriptor.Anchors>
+                  <uc:CvDescriptor.Target>
+                    <uc:CvElementDescriptor CellExtraInfo="{x:Null}" DesignTimeArea="232, 492, 802, 38" ElementType="InputBox" />
+                  </uc:CvDescriptor.Target>
+                </uc:CvDescriptor>
+              </p:CvTypeIntoWithDescriptor.DesignTimeDescriptor>
+              <p:CvTypeIntoWithDescriptor.Target>
+                <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Selector="{x:Null}" Id="17f46aad-f677-4871-bf11-89ee654cda88">
+                  <ui:Target.TimeoutMS>
+                    <InArgument x:TypeArguments="x:Int32" />
+                  </ui:Target.TimeoutMS>
+                  <ui:Target.WaitForReady>
+                    <InArgument x:TypeArguments="ui:WaitForReady" />
+                  </ui:Target.WaitForReady>
+                </ui:Target>
+              </p:CvTypeIntoWithDescriptor.Target>
+            </p:CvTypeIntoWithDescriptor>
+            <p:CvTypeIntoWithDescriptor DelayScreenshotAfterScroll="{x:Null}" DeselectAfter="{x:Null}" SendWindowMessages="{x:Null}" SimulateType="{x:Null}" Activate="True" ClickBeforeTyping="True" Descriptor="[&quot;Target: InputBox (232,577,804,26)&quot; +&#xA;&quot;Anchor: Text 'Age' (230,552,32,18)&quot;]" DesignTimeCacheId="6bf0c484-5e30-4366-83ba-b760f81f0379" DesignTimeScaleFactor="1.5" DisplayName="CV Type Into - Age" EmptyField="True" sap:VirtualizedContainerService.HintSize="400,189.33333333333334" sap2010:WorkflowViewState.IdRef="CvTypeIntoWithDescriptor_4" InformativeScreenshot="1d25ccdc9bd1ccef829d88362371f5f0" NumberOfScrolls="5" ScrollDirection="Down" Text="[in_Age]" Version="V5">
+              <p:CvTypeIntoWithDescriptor.DesignTimeDescriptor>
+                <uc:CvDescriptor Id="2e65208f-431a-4b67-b260-773568bbd628">
+                  <uc:CvDescriptor.Anchors>
+                    <x:Array Type="uc:CvElementDescriptor">
+                      <uc:CvElementDescriptor CellExtraInfo="{x:Null}" DesignTimeArea="230, 552, 32, 18" ElementType="Text" Text="Age" />
+                    </x:Array>
+                  </uc:CvDescriptor.Anchors>
+                  <uc:CvDescriptor.Target>
+                    <uc:CvElementDescriptor CellExtraInfo="{x:Null}" DesignTimeArea="232, 577, 804, 26" ElementType="InputBox" />
+                  </uc:CvDescriptor.Target>
+                </uc:CvDescriptor>
+              </p:CvTypeIntoWithDescriptor.DesignTimeDescriptor>
+              <p:CvTypeIntoWithDescriptor.Target>
+                <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Selector="{x:Null}" Id="fc1ebb10-4b96-42a2-a02c-b0d24baf9398">
+                  <ui:Target.TimeoutMS>
+                    <InArgument x:TypeArguments="x:Int32" />
+                  </ui:Target.TimeoutMS>
+                  <ui:Target.WaitForReady>
+                    <InArgument x:TypeArguments="ui:WaitForReady" />
+                  </ui:Target.WaitForReady>
+                </ui:Target>
+              </p:CvTypeIntoWithDescriptor.Target>
+            </p:CvTypeIntoWithDescriptor>
+            <p:CvClickWithDescriptor DelayBefore="{x:Null}" DelayMS="{x:Null}" DelayScreenshotAfterScroll="{x:Null}" SendWindowMessages="{x:Null}" SimulateClick="{x:Null}" ClickType="CLICK_SINGLE" Descriptor="[&quot;Target: Text 'Submit Loan Application' (534,400,195,19)&quot; +&#xA;&quot;Anchor: Button (390,384,484,49)&quot;]" DesignTimeCacheId="3ac758a4-4807-403a-be73-35b4ce156fac" DesignTimeScaleFactor="1.5" DisplayName="CV Click - Text" sap:VirtualizedContainerService.HintSize="400,188.66666666666666" sap2010:WorkflowViewState.IdRef="CvClickWithDescriptor_1" InformativeScreenshot="746685105737f156d1cb7dab7b13d88d" KeyModifiers="None" MouseButton="BTN_LEFT" NumberOfScrolls="5" ScrollDirection="Down" TimeoutMS="90000" Version="V5">
+              <p:CvClickWithDescriptor.CursorPosition>
+                <ui:CursorPosition Position="Center">
+                  <ui:CursorPosition.OffsetX>
+                    <InArgument x:TypeArguments="x:Int32" />
+                  </ui:CursorPosition.OffsetX>
+                  <ui:CursorPosition.OffsetY>
+                    <InArgument x:TypeArguments="x:Int32" />
+                  </ui:CursorPosition.OffsetY>
+                </ui:CursorPosition>
+              </p:CvClickWithDescriptor.CursorPosition>
+              <p:CvClickWithDescriptor.DesignTimeDescriptor>
+                <uc:CvDescriptor Id="d0fa0c63-587e-4c7f-b061-0df3c57e9ba6">
+                  <uc:CvDescriptor.Anchors>
+                    <x:Array Type="uc:CvElementDescriptor">
+                      <uc:CvElementDescriptor CellExtraInfo="{x:Null}" DesignTimeArea="390, 384, 484, 49" ElementType="Button" />
+                    </x:Array>
+                  </uc:CvDescriptor.Anchors>
+                  <uc:CvDescriptor.Target>
+                    <uc:CvElementDescriptor CellExtraInfo="{x:Null}" DesignTimeArea="534, 400, 195, 19" ElementType="Text" Text="Submit Loan Application" />
+                  </uc:CvDescriptor.Target>
+                </uc:CvDescriptor>
+              </p:CvClickWithDescriptor.DesignTimeDescriptor>
+              <p:CvClickWithDescriptor.Target>
+                <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Selector="{x:Null}" Id="ee0f78b6-fc9f-4a7c-bf3c-465d1323af68">
+                  <ui:Target.TimeoutMS>
+                    <InArgument x:TypeArguments="x:Int32" />
+                  </ui:Target.TimeoutMS>
+                  <ui:Target.WaitForReady>
+                    <InArgument x:TypeArguments="ui:WaitForReady" />
+                  </ui:Target.WaitForReady>
+                </ui:Target>
+              </p:CvClickWithDescriptor.Target>
+            </p:CvClickWithDescriptor>
+          </Sequence>
+        </ActivityAction>
+      </p:CVScope.Body>
+      <p:CVScope.DesignTimeCache>
+        <uc:CVCache CvUiElements="{x:Null}" OcrTexts="{x:Null}" DataSent="False" />
+      </p:CVScope.DesignTimeCache>
+      <p:CVScope.DesignTimeCacheContainer>
+        <uc:CvCacheContainer>
+          <uc:CvCacheContainer.Caches>
+            <scg:List x:TypeArguments="uc:CVCache" Capacity="3">
+              <uc:CVCache DataSent="False" DisplayName="Screen CV Type Into - 'Email A (Main)" Id="6bf0c484-5e30-4366-83ba-b760f81f0379" InformativeScreenshot="2929cd4b80df191ae55195ef5e6141ee" LogicalPosition="0, 0" OcrText="Loan Application Hi! Enter some details below to get started! Email Address of Requester Enter email address Loan Amount Requested Enter loan amount you are looking for, no need to put commas either Loan Term v Current Yearly Income (Before Taxes) How much do you make before taxes a year? Age How manv vears old are vou?" Position="0, 0" ScaleFactor="1.5" ScreenshotGuid="0bc72b60-9f3f-4abe-8824-db9931458e57" ServerVersion="1">
+                <uc:CVCache.CvAnchorRelations>
+                  <scg:List x:TypeArguments="uc:AnchorRelationInfo" Capacity="8">
+                    <uc:AnchorRelationInfo IsTargetText="False" Target="7">
+                      <uc:AnchorRelationInfo.Anchors>
+                        <x:Array Type="x:Int32">
+                          <x:Int32>50</x:Int32>
+                        </x:Array>
+                      </uc:AnchorRelationInfo.Anchors>
+                    </uc:AnchorRelationInfo>
+                    <uc:AnchorRelationInfo IsTargetText="False" Target="3">
+                      <uc:AnchorRelationInfo.Anchors>
+                        <x:Array Type="x:Int32">
+                          <x:Int32>36</x:Int32>
+                          <x:Int32>37</x:Int32>
+                          <x:Int32>38</x:Int32>
+                          <x:Int32>39</x:Int32>
+                          <x:Int32>40</x:Int32>
+                        </x:Array>
+                      </uc:AnchorRelationInfo.Anchors>
+                    </uc:AnchorRelationInfo>
+                    <uc:AnchorRelationInfo IsTargetText="False" Target="2">
+                      <uc:AnchorRelationInfo.Anchors>
+                        <x:Array Type="x:Int32">
+                          <x:Int32>17</x:Int32>
+                          <x:Int32>18</x:Int32>
+                          <x:Int32>19</x:Int32>
+                        </x:Array>
+                      </uc:AnchorRelationInfo.Anchors>
+                    </uc:AnchorRelationInfo>
+                    <uc:AnchorRelationInfo IsTargetText="False" Target="1">
+                      <uc:AnchorRelationInfo.Anchors>
+                        <x:Array Type="x:Int32">
+                          <x:Int32>10</x:Int32>
+                          <x:Int32>11</x:Int32>
+                          <x:Int32>12</x:Int32>
+                          <x:Int32>13</x:Int32>
+                        </x:Array>
+                      </uc:AnchorRelationInfo.Anchors>
+                    </uc:AnchorRelationInfo>
+                    <uc:AnchorRelationInfo IsTargetText="False" Target="22">
+                      <uc:AnchorRelationInfo.Anchors>
+                        <x:Array Type="x:Int32">
+                          <x:Int32>33</x:Int32>
+                          <x:Int32>34</x:Int32>
+                        </x:Array>
+                      </uc:AnchorRelationInfo.Anchors>
+                    </uc:AnchorRelationInfo>
+                  </scg:List>
+                </uc:CVCache.CvAnchorRelations>
+                <uc:CVCache.CvUiElements>
+                  <scg:List x:TypeArguments="uc:CvElementInfo" Capacity="32">
+                    <uc:CvElementInfo Category="ArrowButton" Region="1262, 586, 16, 16" />
+                    <uc:CvElementInfo Category="InputBox" Region="230, 234, 804, 39" />
+                    <uc:CvElementInfo Category="InputBox" Region="230, 320, 804, 38" />
+                    <uc:CvElementInfo Category="InputBox" Region="232, 492, 802, 38" />
+                    <uc:CvElementInfo Category="ArrowButton" Region="1262, 0, 17, 16" />
+                    <uc:CvElementInfo Category="Icon" Region="95, 0, 25, 19" />
+                    <uc:CvElementInfo Category="ArrowButton" Region="96, 1, 24, 18" />
+                    <uc:CvElementInfo Category="InputBox" Region="232, 577, 804, 26" />
+                    <uc:CvElementInfo Category="Cell" Region="195, 444, 861, 46" />
+                    <uc:CvElementInfo Category="Cell" Confidence="Runtime" Region="207, 273, 831, 48" />
+                    <uc:CvElementInfo Category="Cell" Confidence="Runtime" Region="74, 578, 703, 24" />
+                    <uc:CvElementInfo Category="Cell" Confidence="Runtime" Region="224, 358, 639, 48" />
+                    <uc:CvElementInfo Category="Cell" Confidence="Runtime" Region="184, 529, 825, 47" />
+                    <uc:CvElementInfo Category="Cell" Confidence="Runtime" Region="962, 0, 225, 36" />
+                    <uc:CvElementInfo Category="Cell" Confidence="Runtime" Region="787, 576, 458, 26" />
+                    <uc:CvElementInfo Category="Cell" Confidence="Runtime" Region="844, 217, 140, 16" />
+                    <uc:CvElementInfo Category="Cell" Confidence="Runtime" Region="122, 575, 21, 21" />
+                    <uc:CvElementInfo Category="Cell" Confidence="Runtime" Region="1128, 580, 144, 22" />
+                    <uc:CvElementInfo Category="Cell" Confidence="Runtime" Region="80, 579, 56, 13" />
+                    <uc:CvElementInfo Category="Cell" Confidence="Runtime" Region="79, 574, 51, 13" />
+                    <uc:CvElementInfo Category="Cell" Confidence="Runtime" Region="375, 0, 804, 38" />
+                    <uc:CvElementInfo Category="Cell" Confidence="Runtime" Region="108, 570, 24, 20" />
+                    <uc:CvElementInfo Category="InputBox" Region="230, 405, 804, 40" />
+                    <uc:CvElementInfo Category="ArrowButton" Region="1012, 414, 20, 22" />
+                  </scg:List>
+                </uc:CVCache.CvUiElements>
+                <uc:CVCache.OcrTexts>
+                  <scg:List x:TypeArguments="uc:OcrTextInfo" Capacity="57">
+                    <uc:OcrTextInfo Region="462, 115, 96, 32" Text="Loan" />
+                    <uc:OcrTextInfo Region="568, 112, 232, 45" Text="Application" />
+                    <uc:OcrTextInfo Region="460, 167, 19, 14" Text="Hi!" />
+                    <uc:OcrTextInfo Region="484, 168, 41, 13" Text="Enter" />
+                    <uc:OcrTextInfo Region="528, 170, 46, 12" Text="some" />
+                    <uc:OcrTextInfo Region="577, 167, 55, 14" Text="details" />
+                    <uc:OcrTextInfo Region="636, 167, 49, 14" Text="below" />
+                    <uc:OcrTextInfo Region="688, 168, 17, 12" Text="to" />
+                    <uc:OcrTextInfo Region="708, 168, 28, 17" Text="get" />
+                    <uc:OcrTextInfo Region="739, 167, 62, 14" Text="started!" />
+                    <uc:OcrTextInfo Region="231, 207, 43, 14" Text="Email" />
+                    <uc:OcrTextInfo Region="278, 207, 66, 14" Text="Address" />
+                    <uc:OcrTextInfo Region="348, 207, 16, 14" Text="of" />
+                    <uc:OcrTextInfo Region="368, 208, 82, 17" Text="Requester" />
+                    <uc:OcrTextInfo Region="244, 247, 41, 13" Text="Enter" />
+                    <uc:OcrTextInfo Region="288, 246, 45, 14" Text="email" />
+                    <uc:OcrTextInfo Region="337, 246, 66, 14" Text="address" />
+                    <uc:OcrTextInfo Region="231, 294, 38, 13" Text="Loan" />
+                    <uc:OcrTextInfo Region="273, 294, 65, 13" Text="Amount" />
+                    <uc:OcrTextInfo Region="342, 292, 86, 19" Text="Requested" />
+                    <uc:OcrTextInfo Region="244, 333, 41, 13" Text="Enter" />
+                    <uc:OcrTextInfo Region="288, 332, 35, 14" Text="loan" />
+                    <uc:OcrTextInfo Region="327, 333, 65, 13" Text="amount" />
+                    <uc:OcrTextInfo Region="394, 335, 31, 15" Text="you" />
+                    <uc:OcrTextInfo Region="429, 335, 28, 11" Text="are" />
+                    <uc:OcrTextInfo Region="460, 332, 58, 19" Text="looking" />
+                    <uc:OcrTextInfo Region="522, 332, 26, 16" Text="for," />
+                    <uc:OcrTextInfo Region="551, 335, 21, 11" Text="no" />
+                    <uc:OcrTextInfo Region="576, 332, 41, 14" Text="need" />
+                    <uc:OcrTextInfo Region="620, 333, 17, 13" Text="to" />
+                    <uc:OcrTextInfo Region="641, 333, 28, 17" Text="put" />
+                    <uc:OcrTextInfo Region="672, 335, 72, 11" Text="commas" />
+                    <uc:OcrTextInfo Region="749, 332, 46, 14" Text="either" />
+                    <uc:OcrTextInfo Region="231, 380, 38, 13" Text="Loan" />
+                    <uc:OcrTextInfo Region="273, 380, 41, 13" Text="Term" />
+                    <uc:OcrTextInfo Region="1016, 421, 11, 8" Text="v" />
+                    <uc:OcrTextInfo Region="230, 466, 62, 13" Text="Current" />
+                    <uc:OcrTextInfo Region="295, 465, 50, 18" Text="Yearly" />
+                    <uc:OcrTextInfo Region="349, 466, 61, 14" Text="Income" />
+                    <uc:OcrTextInfo Region="415, 462, 57, 20" Text="(Before" />
+                    <uc:OcrTextInfo Region="476, 463, 52, 18" Text="Taxes))" />
+                    <uc:OcrTextInfo Region="243, 505, 36, 13" Text="How" />
+                    <uc:OcrTextInfo Region="282, 504, 46, 14" Text="much" />
+                    <uc:OcrTextInfo Region="333, 504, 22, 14" Text="do" />
+                    <uc:OcrTextInfo Region="358, 507, 30, 15" Text="you" />
+                    <uc:OcrTextInfo Region="392, 504, 46, 14" Text="make" />
+                    <uc:OcrTextInfo Region="442, 504, 53, 15" Text="before" />
+                    <uc:OcrTextInfo Region="498, 505, 44, 13" Text="taxes" />
+                    <uc:OcrTextInfo Region="545, 507, 11, 11" Text="a" />
+                    <uc:OcrTextInfo Region="559, 505, 46, 17" Text="year?" />
+                    <uc:OcrTextInfo Region="230, 552, 32, 18" Text="Age" />
+                    <uc:OcrTextInfo Region="244, 591, 35, 12" Text="How" />
+                    <uc:OcrTextInfo Region="282, 593, 48, 10" Text="manv" />
+                    <uc:OcrTextInfo Region="332, 594, 45, 9" Text="vears" />
+                    <uc:OcrTextInfo Region="381, 590, 25, 12" Text="old" />
+                    <uc:OcrTextInfo Region="410, 593, 27, 10" Text="are" />
+                    <uc:OcrTextInfo Region="441, 591, 39, 12" Text="vou?" />
+                  </scg:List>
+                </uc:CVCache.OcrTexts>
+              </uc:CVCache>
+              <uc:CVCache DataSent="False" DisplayName="Screen CV Click - 'Submit Loan" Id="3ac758a4-4807-403a-be73-35b4ce156fac" InformativeScreenshot="2ee2e502ec9a1411314aed853f372356" LogicalPosition="0, 0" OcrText="Loan Amount Requested Enter loan amount you are looking for, no need to put commas either Loan Term v Current Yearly Income (Before Taxes) How much do you make before taxes a year? Age How many years old are you? Submit Loan Application" Position="0, 0" ScaleFactor="1.5" ScreenshotGuid="e3575a7b-6f4a-414f-b41d-2222a648c901" ServerVersion="1">
+                <uc:CVCache.CvAnchorRelations>
+                  <scg:List x:TypeArguments="uc:AnchorRelationInfo" Capacity="8">
+                    <uc:AnchorRelationInfo IsTargetText="False" Target="4">
+                      <uc:AnchorRelationInfo.Anchors>
+                        <x:Array Type="x:Int32">
+                          <x:Int32>40</x:Int32>
+                          <x:Int32>41</x:Int32>
+                          <x:Int32>42</x:Int32>
+                        </x:Array>
+                      </uc:AnchorRelationInfo.Anchors>
+                    </uc:AnchorRelationInfo>
+                    <uc:AnchorRelationInfo IsTargetText="False" Target="5">
+                      <uc:AnchorRelationInfo.Anchors>
+                        <x:Array Type="x:Int32">
+                          <x:Int32>24</x:Int32>
+                          <x:Int32>25</x:Int32>
+                          <x:Int32>26</x:Int32>
+                          <x:Int32>27</x:Int32>
+                          <x:Int32>28</x:Int32>
+                          <x:Int32>29</x:Int32>
+                          <x:Int32>30</x:Int32>
+                          <x:Int32>31</x:Int32>
+                          <x:Int32>32</x:Int32>
+                        </x:Array>
+                      </uc:AnchorRelationInfo.Anchors>
+                    </uc:AnchorRelationInfo>
+                    <uc:AnchorRelationInfo IsTargetText="False" Target="2">
+                      <uc:AnchorRelationInfo.Anchors>
+                        <x:Array Type="x:Int32">
+                          <x:Int32>0</x:Int32>
+                          <x:Int32>1</x:Int32>
+                          <x:Int32>2</x:Int32>
+                        </x:Array>
+                      </uc:AnchorRelationInfo.Anchors>
+                    </uc:AnchorRelationInfo>
+                    <uc:AnchorRelationInfo IsTargetText="False" Target="21">
+                      <uc:AnchorRelationInfo.Anchors>
+                        <x:Array Type="x:Int32">
+                          <x:Int32>16</x:Int32>
+                          <x:Int32>17</x:Int32>
+                        </x:Array>
+                      </uc:AnchorRelationInfo.Anchors>
+                    </uc:AnchorRelationInfo>
+                    <uc:AnchorRelationInfo IsTargetText="False" Target="1">
+                      <uc:AnchorRelationInfo.Anchors>
+                        <x:Array Type="x:Int32">
+                          <x:Int32>33</x:Int32>
+                        </x:Array>
+                      </uc:AnchorRelationInfo.Anchors>
+                    </uc:AnchorRelationInfo>
+                  </scg:List>
+                </uc:CVCache.CvAnchorRelations>
+                <uc:CVCache.CvUiElements>
+                  <scg:List x:TypeArguments="uc:CvElementInfo" Capacity="32">
+                    <uc:CvElementInfo Category="ArrowButton" Region="1262, 586, 18, 16" />
+                    <uc:CvElementInfo Category="InputBox" Region="228, 298, 806, 38" />
+                    <uc:CvElementInfo Category="InputBox" Region="230, 40, 804, 38" />
+                    <uc:CvElementInfo Category="ArrowButton" Region="1262, 0, 17, 16" />
+                    <uc:CvElementInfo Category="Button" Region="390, 384, 484, 49" />
+                    <uc:CvElementInfo Category="InputBox" Region="231, 212, 803, 39" />
+                    <uc:CvElementInfo Category="InputBox" Region="391, 384, 482, 50" />
+                    <uc:CvElementInfo Category="Cell" Region="210, 164, 834, 47" />
+                    <uc:CvElementInfo Category="Cell" Confidence="Runtime" Region="1208, 579, 54, 24" />
+                    <uc:CvElementInfo Category="Cell" Confidence="Runtime" Region="1250, 579, 11, 22" />
+                    <uc:CvElementInfo Category="Cell" Confidence="Runtime" Region="163, 1, 969, 38" />
+                    <uc:CvElementInfo Category="Cell" Confidence="Runtime" Region="1184, 0, 80, 17" />
+                    <uc:CvElementInfo Category="Cell" Confidence="Runtime" Region="221, 254, 548, 42" />
+                    <uc:CvElementInfo Category="Cell" Confidence="Runtime" Region="74, 10, 146, 20" />
+                    <uc:CvElementInfo Category="Cell" Confidence="Runtime" Region="1234, 580, 26, 22" />
+                    <uc:CvElementInfo Category="Cell" Confidence="Runtime" Region="1259, 580, 4, 22" />
+                    <uc:CvElementInfo Category="Cell" Confidence="Runtime" Region="931, 580, 332, 22" />
+                    <uc:CvElementInfo Category="Cell" Confidence="Runtime" Region="80, 500, 1134, 80" />
+                    <uc:CvElementInfo Category="Cell" Confidence="Runtime" Region="1178, 482, 6, 24" />
+                    <uc:CvElementInfo Category="Cell" Confidence="Runtime" Region="505, 344, 280, 141" />
+                    <uc:CvElementInfo Category="Cell" Confidence="Runtime" Region="230, 81, 614, 44" />
+                    <uc:CvElementInfo Category="InputBox" Region="230, 125, 805, 40" />
+                    <uc:CvElementInfo Category="ArrowButton" Region="1012, 134, 20, 22" />
+                  </scg:List>
+                </uc:CVCache.CvUiElements>
+                <uc:CVCache.OcrTexts>
+                  <scg:List x:TypeArguments="uc:OcrTextInfo" Capacity="43">
+                    <uc:OcrTextInfo Region="231, 13, 38, 14" Text="Loan" />
+                    <uc:OcrTextInfo Region="273, 13, 65, 13" Text="Amount" />
+                    <uc:OcrTextInfo Region="341, 12, 86, 18" Text="Requested" />
+                    <uc:OcrTextInfo Region="244, 52, 41, 13" Text="Enter" />
+                    <uc:OcrTextInfo Region="288, 52, 35, 14" Text="loan" />
+                    <uc:OcrTextInfo Region="327, 53, 65, 12" Text="amount" />
+                    <uc:OcrTextInfo Region="395, 54, 30, 15" Text="you" />
+                    <uc:OcrTextInfo Region="429, 54, 28, 11" Text="are" />
+                    <uc:OcrTextInfo Region="460, 52, 58, 18" Text="looking" />
+                    <uc:OcrTextInfo Region="522, 51, 26, 17" Text="for," />
+                    <uc:OcrTextInfo Region="551, 54, 21, 11" Text="no" />
+                    <uc:OcrTextInfo Region="576, 52, 41, 14" Text="need" />
+                    <uc:OcrTextInfo Region="620, 52, 17, 13" Text="to" />
+                    <uc:OcrTextInfo Region="641, 53, 28, 16" Text="put" />
+                    <uc:OcrTextInfo Region="672, 54, 72, 11" Text="commas" />
+                    <uc:OcrTextInfo Region="748, 52, 47, 14" Text="either" />
+                    <uc:OcrTextInfo Region="231, 99, 38, 13" Text="Loan" />
+                    <uc:OcrTextInfo Region="273, 99, 42, 14" Text="Term" />
+                    <uc:OcrTextInfo Region="1016, 140, 11, 8" Text="v" />
+                    <uc:OcrTextInfo Region="230, 185, 62, 13" Text="Current" />
+                    <uc:OcrTextInfo Region="295, 184, 50, 18" Text="Yearly" />
+                    <uc:OcrTextInfo Region="349, 185, 61, 14" Text="Income" />
+                    <uc:OcrTextInfo Region="414, 181, 58, 20" Text="(Before" />
+                    <uc:OcrTextInfo Region="476, 182, 52, 20" Text="Taxes)" />
+                    <uc:OcrTextInfo Region="244, 224, 35, 13" Text="How" />
+                    <uc:OcrTextInfo Region="282, 224, 46, 14" Text="much" />
+                    <uc:OcrTextInfo Region="333, 224, 22, 14" Text="do" />
+                    <uc:OcrTextInfo Region="358, 226, 30, 15" Text="you" />
+                    <uc:OcrTextInfo Region="392, 224, 46, 14" Text="make" />
+                    <uc:OcrTextInfo Region="442, 223, 52, 14" Text="before" />
+                    <uc:OcrTextInfo Region="498, 224, 44, 13" Text="taxes" />
+                    <uc:OcrTextInfo Region="545, 226, 11, 11" Text="a" />
+                    <uc:OcrTextInfo Region="560, 224, 46, 18" Text="year?" />
+                    <uc:OcrTextInfo Region="230, 271, 32, 18" Text="Age" />
+                    <uc:OcrTextInfo Region="244, 310, 35, 14" Text="How" />
+                    <uc:OcrTextInfo Region="282, 312, 47, 14" Text="many" />
+                    <uc:OcrTextInfo Region="332, 312, 46, 15" Text="years" />
+                    <uc:OcrTextInfo Region="381, 310, 26, 14" Text="old" />
+                    <uc:OcrTextInfo Region="410, 312, 27, 11" Text="are" />
+                    <uc:OcrTextInfo Region="441, 310, 39, 18" Text="you?" />
+                    <uc:OcrTextInfo Region="534, 401, 58, 14" Text="Submit" />
+                    <uc:OcrTextInfo Region="594, 402, 39, 14" Text="Loan" />
+                    <uc:OcrTextInfo Region="637, 400, 92, 19" Text="Application" />
+                  </scg:List>
+                </uc:CVCache.OcrTexts>
+              </uc:CVCache>
+              <uc:CVCache DataSent="False" DisplayName="Screen CV Type Into - 'Email A" Id="e68d9622-04fe-4f1e-a656-a9c5ce4b80bb" InformativeScreenshot="1e40dfd23603707ecda4b18bb9fead3a" LogicalPosition="0, 0" OcrText="UiBank X + _ X https://uibank.uipath.com/loans/apply + ... &quot;UiPath Web Automation 22.10&quot; started debugging this browser Cancel X Email Address of Requester O Enter email address + Loan Amount Requested Enter loan amount you are looking for, no need to put commas either Loan Term v Current Yearly Income (Before Taxes) How much do you make before taxes a year? Age How many years old are you? Submit Loan Application" Position="0, 0" ScaleFactor="1.5" ScreenshotGuid="62b02bfb-27ea-4be8-a2ba-4baf6f7d8c7f" ServerVersion="1">
+                <uc:CVCache.CvAnchorRelations>
+                  <scg:List x:TypeArguments="uc:AnchorRelationInfo" Capacity="8">
+                    <uc:AnchorRelationInfo IsTargetText="False" Target="1">
+                      <uc:AnchorRelationInfo.Anchors>
+                        <x:Array Type="x:Int32">
+                          <x:Int32>60</x:Int32>
+                        </x:Array>
+                      </uc:AnchorRelationInfo.Anchors>
+                    </uc:AnchorRelationInfo>
+                    <uc:AnchorRelationInfo IsTargetText="False" Target="15">
+                      <uc:AnchorRelationInfo.Anchors>
+                        <x:Array Type="x:Int32">
+                          <x:Int32>18</x:Int32>
+                        </x:Array>
+                      </uc:AnchorRelationInfo.Anchors>
+                    </uc:AnchorRelationInfo>
+                    <uc:AnchorRelationInfo IsTargetText="False" Target="54">
+                      <uc:AnchorRelationInfo.Anchors>
+                        <x:Array Type="x:Int32">
+                          <x:Int32>43</x:Int32>
+                        </x:Array>
+                      </uc:AnchorRelationInfo.Anchors>
+                    </uc:AnchorRelationInfo>
+                    <uc:AnchorRelationInfo IsTargetText="False" Target="14">
+                      <uc:AnchorRelationInfo.Anchors>
+                        <x:Array Type="x:Int32">
+                          <x:Int32>46</x:Int32>
+                        </x:Array>
+                      </uc:AnchorRelationInfo.Anchors>
+                    </uc:AnchorRelationInfo>
+                    <uc:AnchorRelationInfo IsTargetText="False" Target="8">
+                      <uc:AnchorRelationInfo.Anchors>
+                        <x:Array Type="x:Int32">
+                          <x:Int32>30</x:Int32>
+                          <x:Int32>31</x:Int32>
+                        </x:Array>
+                      </uc:AnchorRelationInfo.Anchors>
+                    </uc:AnchorRelationInfo>
+                    <uc:AnchorRelationInfo IsTargetText="False" Target="3">
+                      <uc:AnchorRelationInfo.Anchors>
+                        <x:Array Type="x:Int32">
+                          <x:Int32>5</x:Int32>
+                        </x:Array>
+                      </uc:AnchorRelationInfo.Anchors>
+                    </uc:AnchorRelationInfo>
+                  </scg:List>
+                </uc:CVCache.CvAnchorRelations>
+                <uc:CVCache.CvUiElements>
+                  <scg:List x:TypeArguments="uc:CvElementInfo" Capacity="64">
+                    <uc:CvElementInfo Category="Button" Region="125, 0, 245, 33" />
+                    <uc:CvElementInfo Category="InputBox" Region="203, 510, 805, 39" />
+                    <uc:CvElementInfo Category="Button" Region="414, 75, 70, 34" />
+                    <uc:CvElementInfo Category="InputBox" Region="102, 34, 838, 32" />
+                    <uc:CvElementInfo Category="Icon" Region="116, 40, 18, 19" />
+                    <uc:CvElementInfo Category="Icon" Region="1018, 40, 21, 21" />
+                    <uc:CvElementInfo Category="Icon" Region="1107, 40, 21, 20" />
+                    <uc:CvElementInfo Category="Icon" Region="1151, 40, 23, 22" />
+                    <uc:CvElementInfo Category="InputBox" Region="202, 253, 808, 39" />
+                    <uc:CvElementInfo Category="Icon" Region="9, 2, 25, 26" />
+                    <uc:CvElementInfo Category="CloseButton" Region="1247, 6, 18, 18" />
+                    <uc:CvElementInfo Category="Icon" Region="134, 5, 22, 21" />
+                    <uc:CvElementInfo Category="Icon" Region="838, 40, 20, 19" />
+                    <uc:CvElementInfo Category="Icon" Region="1242, 120, 22, 22" />
+                    <uc:CvElementInfo Category="InputBox" Region="202, 424, 808, 40" />
+                    <uc:CvElementInfo Category="InputBox" Region="202, 166, 806, 40" />
+                    <uc:CvElementInfo Category="Icon" Region="60, 38, 23, 22" />
+                    <uc:CvElementInfo Category="Icon" Region="51, 5, 21, 20" />
+                    <uc:CvElementInfo Category="Icon" Region="374, 4, 21, 20" />
+                    <uc:CvElementInfo Category="Icon" Region="916, 39, 21, 21" />
+                    <uc:CvElementInfo Category="ArrowButton" Region="1208, 112, 18, 18" />
+                    <uc:CvElementInfo Category="CloseButton" Region="1191, 81, 19, 20" />
+                    <uc:CvElementInfo Category="Button" Region="364, 597, 481, 49" />
+                    <uc:CvElementInfo Category="Icon" Region="970, 40, 20, 21" />
+                    <uc:CvElementInfo Category="Icon" Region="877, 39, 22, 20" />
+                    <uc:CvElementInfo Category="Icon" Region="1063, 40, 22, 20" />
+                    <uc:CvElementInfo Category="Icon" Region="1241, 79, 22, 22" />
+                    <uc:CvElementInfo Category="CloseButton" Region="342, 7, 17, 17" />
+                    <uc:CvElementInfo Category="Icon" Region="1242, 160, 22, 21" />
+                    <uc:CvElementInfo Category="MaximizeButton" Region="1202, 7, 16, 16" />
+                    <uc:CvElementInfo Category="ArrowButton" Region="1208, 663, 18, 16" />
+                    <uc:CvElementInfo Category="Icon" Region="1241, 204, 22, 20" />
+                    <uc:CvElementInfo Category="Icon" Region="1244, 609, 18, 17" />
+                    <uc:CvElementInfo Category="Icon" Region="1241, 646, 22, 22" />
+                    <uc:CvElementInfo Category="Icon" Region="1194, 42, 23, 14" />
+                    <uc:CvElementInfo Category="MinimizeButton" Region="1156, 7, 18, 14" />
+                    <uc:CvElementInfo Category="Icon" Region="93, 5, 20, 20" />
+                    <uc:CvElementInfo Category="Icon" Region="1235, 33, 34, 34" />
+                    <uc:CvElementInfo Category="Icon" Region="16, 39, 22, 20" />
+                    <uc:CvElementInfo Category="Icon" Region="1243, 569, 18, 16" />
+                    <uc:CvElementInfo Category="Cell" Region="197, 471, 591, 39" />
+                    <uc:CvElementInfo Category="Cell" Region="194, 205, 636, 46" />
+                    <uc:CvElementInfo Category="InputBox" Confidence="Runtime" Region="364, 597, 482, 49" />
+                    <uc:CvElementInfo Category="CheckBox" Confidence="Runtime" Region="1244, 570, 16, 14" />
+                    <uc:CvElementInfo Category="ArrowButton" Confidence="Runtime" Region="16, 39, 23, 20" />
+                    <uc:CvElementInfo Category="MaximizeButton" Confidence="Runtime" Region="92, 4, 22, 22" />
+                    <uc:CvElementInfo Category="Button" Confidence="Runtime" Region="1235, 33, 34, 35" />
+                    <uc:CvElementInfo Category="RadioButton" Confidence="Runtime" Region="60, 40, 21, 21" />
+                    <uc:CvElementInfo Category="Button" Confidence="Runtime" Region="1210, 377, 14, 140" />
+                    <uc:CvElementInfo Category="Button" Confidence="Runtime" Region="203, 252, 808, 39" />
+                    <uc:CvElementInfo Category="Cell" Confidence="Runtime" Region="208, 378, 624, 46" />
+                    <uc:CvElementInfo Category="Cell" Confidence="Runtime" Region="203, 296, 581, 42" />
+                    <uc:CvElementInfo Category="Cell" Confidence="Runtime" Region="155, 112, 914, 54" />
+                    <uc:CvElementInfo Category="Cell" Confidence="Runtime" Region="843, 640, 6, 6" />
+                    <uc:CvElementInfo Category="InputBox" Region="202, 338, 806, 40" />
+                    <uc:CvElementInfo Category="ArrowButton" Region="988, 348, 18, 20" />
+                  </scg:List>
+                </uc:CVCache.CvUiElements>
+                <uc:CVCache.OcrTexts>
+                  <scg:List x:TypeArguments="uc:OcrTextInfo" Capacity="70">
+                    <uc:OcrTextInfo Region="163, 9, 38, 11" Text="UiBank" />
+                    <uc:OcrTextInfo Region="346, 10, 10, 10" Text="X" />
+                    <uc:OcrTextInfo Region="376, 6, 16, 16" Text="+" />
+                    <uc:OcrTextInfo Region="1158, 5, 12, 12" Text="_" />
+                    <uc:OcrTextInfo Region="1250, 9, 13, 12" Text="X" />
+                    <uc:OcrTextInfo Region="148, 44, 238, 16" Text="https://uibank.uipath.com/loans/apply" />
+                    <uc:OcrTextInfo Region="1115, 48, 9, 9" Text="+" />
+                    <uc:OcrTextInfo Region="1197, 40, 16, 13" Text="..." />
+                    <uc:OcrTextInfo Region="16, 85, 42, 12" Text="&quot;UiPath" />
+                    <uc:OcrTextInfo Region="60, 85, 28, 12" Text="Web" />
+                    <uc:OcrTextInfo Region="90, 86, 69, 11" Text="Automation" />
+                    <uc:OcrTextInfo Region="162, 86, 36, 12" Text="22.10&quot;" />
+                    <uc:OcrTextInfo Region="202, 85, 40, 12" Text="started" />
+                    <uc:OcrTextInfo Region="246, 85, 63, 15" Text="debugging" />
+                    <uc:OcrTextInfo Region="312, 85, 21, 12" Text="this" />
+                    <uc:OcrTextInfo Region="336, 85, 47, 12" Text="browser" />
+                    <uc:OcrTextInfo Region="430, 86, 38, 11" Text="Cancel" />
+                    <uc:OcrTextInfo Region="1193, 84, 14, 14" Text="X" />
+                    <uc:OcrTextInfo Region="204, 140, 43, 14" Text="Email" />
+                    <uc:OcrTextInfo Region="252, 140, 66, 14" Text="Address" />
+                    <uc:OcrTextInfo Region="321, 140, 16, 14" Text="of" />
+                    <uc:OcrTextInfo Region="341, 140, 82, 17" Text="Requester" />
+                    <uc:OcrTextInfo Region="1246, 167, 8, 8" Text="O" />
+                    <uc:OcrTextInfo Region="217, 180, 40, 13" Text="Enter" />
+                    <uc:OcrTextInfo Region="261, 179, 45, 14" Text="email" />
+                    <uc:OcrTextInfo Region="310, 178, 66, 14" Text="address" />
+                    <uc:OcrTextInfo Region="1244, 208, 14, 14" Text="+" />
+                    <uc:OcrTextInfo Region="204, 226, 38, 14" Text="Loan" />
+                    <uc:OcrTextInfo Region="246, 226, 65, 13" Text="Amount" />
+                    <uc:OcrTextInfo Region="315, 226, 86, 18" Text="Requested" />
+                    <uc:OcrTextInfo Region="217, 266, 41, 13" Text="Enter" />
+                    <uc:OcrTextInfo Region="262, 265, 35, 14" Text="loan" />
+                    <uc:OcrTextInfo Region="300, 266, 65, 13" Text="amount" />
+                    <uc:OcrTextInfo Region="368, 268, 30, 15" Text="you" />
+                    <uc:OcrTextInfo Region="402, 268, 27, 10" Text="are" />
+                    <uc:OcrTextInfo Region="434, 265, 58, 18" Text="looking" />
+                    <uc:OcrTextInfo Region="495, 264, 26, 17" Text="for," />
+                    <uc:OcrTextInfo Region="524, 268, 21, 11" Text="no" />
+                    <uc:OcrTextInfo Region="550, 265, 40, 14" Text="need" />
+                    <uc:OcrTextInfo Region="594, 266, 17, 13" Text="to" />
+                    <uc:OcrTextInfo Region="615, 266, 28, 16" Text="put" />
+                    <uc:OcrTextInfo Region="646, 268, 72, 11" Text="commas" />
+                    <uc:OcrTextInfo Region="722, 265, 47, 14" Text="either" />
+                    <uc:OcrTextInfo Region="204, 312, 38, 14" Text="Loan" />
+                    <uc:OcrTextInfo Region="246, 312, 41, 14" Text="Term" />
+                    <uc:OcrTextInfo Region="992, 355, 10, 6" Text="v" />
+                    <uc:OcrTextInfo Region="204, 398, 62, 14" Text="Current" />
+                    <uc:OcrTextInfo Region="268, 398, 50, 18" Text="Yearly" />
+                    <uc:OcrTextInfo Region="323, 398, 60, 14" Text="Income" />
+                    <uc:OcrTextInfo Region="388, 394, 58, 20" Text="(Before" />
+                    <uc:OcrTextInfo Region="450, 394, 52, 20" Text="Taxes)" />
+                    <uc:OcrTextInfo Region="217, 438, 35, 13" Text="How" />
+                    <uc:OcrTextInfo Region="256, 437, 46, 14" Text="much" />
+                    <uc:OcrTextInfo Region="306, 437, 22, 14" Text="do" />
+                    <uc:OcrTextInfo Region="332, 440, 30, 15" Text="you" />
+                    <uc:OcrTextInfo Region="366, 437, 46, 14" Text="make" />
+                    <uc:OcrTextInfo Region="416, 437, 52, 14" Text="before" />
+                    <uc:OcrTextInfo Region="472, 438, 43, 13" Text="taxes" />
+                    <uc:OcrTextInfo Region="518, 440, 11, 11" Text="a" />
+                    <uc:OcrTextInfo Region="533, 438, 45, 17" Text="year?" />
+                    <uc:OcrTextInfo Region="204, 484, 32, 17" Text="Age" />
+                    <uc:OcrTextInfo Region="217, 524, 35, 13" Text="How" />
+                    <uc:OcrTextInfo Region="256, 526, 47, 15" Text="many" />
+                    <uc:OcrTextInfo Region="306, 526, 45, 14" Text="years" />
+                    <uc:OcrTextInfo Region="354, 523, 25, 14" Text="old" />
+                    <uc:OcrTextInfo Region="384, 526, 27, 11" Text="are" />
+                    <uc:OcrTextInfo Region="414, 523, 39, 18" Text="you?" />
+                    <uc:OcrTextInfo Region="507, 614, 58, 14" Text="Submit" />
+                    <uc:OcrTextInfo Region="568, 615, 39, 14" Text="Loan" />
+                    <uc:OcrTextInfo Region="610, 614, 92, 18" Text="Application" />
+                  </scg:List>
+                </uc:CVCache.OcrTexts>
+              </uc:CVCache>
+            </scg:List>
+          </uc:CvCacheContainer.Caches>
+        </uc:CvCacheContainer>
+      </p:CVScope.DesignTimeCacheContainer>
+      <p:CVScope.OCREngine>
+        <ActivityFunc x:TypeArguments="sd:Image, scg:IEnumerable(scg:KeyValuePair(sd1:Rectangle, x:String))">
+          <ActivityFunc.Argument>
+            <DelegateInArgument x:TypeArguments="sd:Image" Name="Image" />
+          </ActivityFunc.Argument>
+          <p1:UiPathScreenOCR ApiKey="{x:Null}" Endpoint="{x:Null}" Output="{x:Null}" PredictionId="{x:Null}" Text="{x:Null}" UseLocalServer="{x:Null}" ComputeSkewAngle="False" ExtractWords="True" sap:VirtualizedContainerService.HintSize="200,25.333333333333332" sap2010:WorkflowViewState.IdRef="UiPathScreenOCR_1" Image="[Image]" Language="en" Profile="Screen" Scale="1" Timeout="100000" />
+        </ActivityFunc>
+      </p:CVScope.OCREngine>
+      <p:CVScope.Target>
+        <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="b5cb56d6-e5fc-41ef-ae34-4a0c725bd38b" InformativeScreenshot="38558124e8ac6ea8a61046e156b8ba38" Selector="&lt;wnd app='msedge.exe' cls='Chrome_WidgetWin_1' title='UiBank-Loan Apply*' /&gt;" WaitForReady="INTERACTIVE">
+          <ui:Target.TimeoutMS>
+            <InArgument x:TypeArguments="x:Int32" />
+          </ui:Target.TimeoutMS>
+        </ui:Target>
+      </p:CVScope.Target>
+      <p:CVScope.UseLocalServer>
+        <InArgument x:TypeArguments="x:Boolean" />
+      </p:CVScope.UseLocalServer>
+    </p:CVScope>
+  </Sequence>
+</Activity>
