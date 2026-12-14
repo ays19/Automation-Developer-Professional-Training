@@ -1,0 +1,33 @@
+﻿{
+  "Metadata": {
+    "Id": "c12f1b37-91d6-4cd1-a818-4f75ca6bddfc",
+    "DisplayName": "form1",
+    "Kind": "FormIo"
+  },
+  "DesignProperties": {
+    "Title": "form1",
+    "Width": 800,
+    "Height": 600,
+    "ShowInTaskbar": true,
+    "ShowMargin": true
+  },
+  "Data": {
+    "components": [
+      {
+        "label": "Text Field",
+        "tableView": true,
+        "key": "textField",
+        "type": "textfield",
+        "input": true
+      },
+      {
+        "type": "button",
+        "label": "Submit",
+        "key": "submit",
+        "disableOnInvalid": true,
+        "input": true,
+        "tableView": false
+      }
+    ]
+  }
+}
