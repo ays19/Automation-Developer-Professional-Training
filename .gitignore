@@ -1,12 +1,28 @@
 # UiPath Studio local caches, binaries, and generated docs
 .local/
 **/.local/
+.storage/
+**/.storage/
 *.nupkg
 **/*.nupkg
 project.json.bak
 **/project.json.bak
 ~*.xaml
 **/~*.xaml
+
+# Unpacked NuGet package metadata & compiled assemblies
+_rels/
+**/_rels/
+\[Content_Types\].xml
+**/\[Content_Types\].xml
+*.nuspec
+**/*.nuspec
+*.psmdcp
+**/*.psmdcp
+*.dll
+**/*.dll
+*.pdb
+**/*.pdb
 
 # Build and IDE artifacts
 bin/
@@ -15,7 +31,9 @@ obj/
 *.user
 *.suo
 
-# OS files, Office lock files & installers
+# Archives, OS files, Office lock files & installers
+*.zip
+**/*.zip
 Thumbs.db
 desktop.ini
 .DS_Store
