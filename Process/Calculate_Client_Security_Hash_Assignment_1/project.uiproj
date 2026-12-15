@@ -1,0 +1,6 @@
+{
+  "Name": "Calculate_Client_Security_Hash_Assignment_1",
+  "ProjectType": "Process",
+  "Description": "Calculates Client Security Hash (SHA-1) for open WI5 Work Items in ACME System 1",
+  "MainFile": "Main.xaml"
+}

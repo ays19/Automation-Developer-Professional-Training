@@ -39,3 +39,7 @@ desktop.ini
 .DS_Store
 *.exe
 ~$*
+
+# Runtime-generated REFramework exception screenshots
+Exceptions_Screenshots/ExceptionScreenshot_*.png
+**/Exceptions_Screenshots/ExceptionScreenshot_*.png
