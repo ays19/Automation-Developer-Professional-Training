@@ -1,0 +1,6 @@
+{
+  "Name": "GenerateYearlyReport_Dispatcher",
+  "ProjectType": "Process",
+  "Description": "Dispatcher REFramework project that scrapes ACME System 1 Work Items page by page, filters open WI4 items, and dispatches them to Orchestrator Queue ACME_WI4_Queue",
+  "MainFile": "Main.xaml"
+}

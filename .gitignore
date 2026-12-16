@@ -40,6 +40,8 @@ desktop.ini
 *.exe
 ~$*
 
-# Runtime-generated REFramework exception screenshots
+# Runtime-generated REFramework outputs & temporary data
 Exceptions_Screenshots/ExceptionScreenshot_*.png
 **/Exceptions_Screenshots/ExceptionScreenshot_*.png
+**/Data/Temp/*
+!**/Data/Temp/placeholder.txt

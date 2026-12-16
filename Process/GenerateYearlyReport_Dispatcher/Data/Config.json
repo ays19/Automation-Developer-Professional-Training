@@ -1,0 +1,26 @@
+{
+  "Settings": {
+    "logF_BusinessProcessName": "GenerateYearlyReport_Dispatcher",
+    "OrchestratorQueueName": "ACME_WI4_Queue",
+    "OrchestratorQueueFolder": "Shared",
+    "System1_URL": "https://acme-test.uipath.com",
+    "System1_WorkItemsURL": "https://acme-test.uipath.com/work-items",
+    "System1_Credential": "ACME_System1_Credential",
+    "WorkItemType": "WI4",
+    "WorkItemStatus": "Open"
+  },
+  "Constants": {
+    "MaxRetryNumber": 2,
+    "MaxConsecutiveSystemExceptions": 0,
+    "ExScreenshotsFolderPath": "Exceptions_Screenshots",
+    "LogMessage_GetTransactionData": "Processing Transaction Number: ",
+    "LogMessage_GetTransactionDataError": "Error getting transaction data for Transaction Number: ",
+    "LogMessage_Success": "Transaction Successful.",
+    "LogMessage_BusinessRuleException": "Business rule exception.",
+    "LogMessage_ApplicationException": "System exception.",
+    "ExceptionMessage_ConsecutiveErrors": "The maximum number of consecutive system exceptions was reached. ",
+    "RetryNumberGetTransactionItem": 2,
+    "RetryNumberSetTransactionStatus": 2,
+    "ShouldMarkJobAsFaulted": false
+  }
+}

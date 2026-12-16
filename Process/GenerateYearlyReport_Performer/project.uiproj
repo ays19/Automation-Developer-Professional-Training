@@ -1,0 +1,6 @@
+{
+  "Name": "GenerateYearlyReport_Performer",
+  "ProjectType": "Process",
+  "Description": "Performer REFramework project that consumes WI4 items from ACME_WI4_Queue, downloads monthly CSV reports, merges them into a yearly Excel report, uploads it, and marks Work Items Completed.",
+  "MainFile": "Main.xaml"
+}
